@@ -1,0 +1,26 @@
+html.dark {
+  --bg: #1a1a1a;
+  --surface: #1e1e1e;
+  --text: #e8eaed;
+  --text-secondary: #9aa0a6;
+  --accent: #8ab4f8;
+  --accent-hover: #aecbfa;
+  --border: #5f6368;
+  --hover: #3a3a3a;
+  --surface-hover: #3a3a3a;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 2px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 4px 24px rgba(0, 0, 0, 0.6);
+  --modal-overlay: rgba(0, 0, 0, 0.7);
+}
+
+.theme-icon-light,
+.theme-icon-dark {
+  transition: opacity 0.2s, transform 0.3s;
+}
+
+html:not(.dark) .theme-icon-light { display: block; }
+html:not(.dark) .theme-icon-dark  { display: none; }
+
+html.dark .theme-icon-light { display: none; }
+html.dark .theme-icon-dark  { display: block; }
