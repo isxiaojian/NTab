@@ -1,92 +1,103 @@
 # NTab
 
-A clean, fast Chrome new tab page replacement with smart search, site management, and usage insights.
+简洁、快速的 Chrome 新标签页替换扩展，集成智能搜索、网站管理和浏览统计。
 
-## Features
+## 功能
 
-### Smart Search Bar
-- **Multi-engine search** — Switch between Google, Bing, and Baidu with one click
-- **Search suggestions** — Real-time query suggestions from the selected search engine
-- **Local search** — Search across bookmarks and browsing history simultaneously
-- **Direct URL navigation** — Type a URL to navigate directly
+### 搜索栏
 
-### Site Grid (Quick Dial)
-- **Automatic top sites** — Powered by Chrome's `topSites` API with frequency/recency scoring
-- **40-slot grid** — 8-column responsive layout adapting to screen width
-- **Drag & drop** — Reorder sites by dragging; drop onto group tabs to categorize
-- **Pin to position** — Pin important sites to specific positions so they stay put
-- **Inline rename** — Double-click any site name to rename it
-- **Custom groups** — Manually assign sites to Work / Study / Tools / Other categories
-- **Smart auto-grouping** — Sites are automatically classified by domain into categories
-- **Drag to group tab** — Drag any site onto a group tab to reassign its category
-- **Lock indicator** — Locked sites show a lock icon while being dragged
-- **Context menu** — Right-click or click the kebab (⋯) button for rename, edit URL, group, pin, or remove
+| 功能 | 说明 |
+|------|------|
+| 多引擎搜索 | 一键切换 Google / Bing / 百度 |
+| 搜索建议 | 输入时实时展示搜索引擎的查询建议 |
+| 本地搜索 | 同时搜索书签和浏览历史记录 |
+| 网址直达 | 输入 URL 直接导航到目标网址 |
 
-### Usage Statistics Panel
-- **Today / 7 days / 30 days** — View browsing stats across three time ranges
-- **Visit counts** — Total visits and active domain counts
-- **Trend comparison** — See how usage compares to the previous period with ↑/↓ indicators
-- **Top 10 domains** — Ranked list with favicons and category color indicators
-- **Category breakdown** — Visual percentage bars for Work, Study, Entertainment, Tools, and Other
+### 网站宫格
 
-### Theme
-- **Light / Dark mode** — Toggle with the button in the top-right corner
-- **System preference** — Follows your OS theme setting by default
-- **Persistent** — Your choice is saved across sessions
+| 功能 | 说明 |
+|------|------|
+| 自动排序 | 基于 Chrome `topSites` API，结合访问频率和新近度算法自动排序 |
+| 40 槽位布局 | 8 列响应式宫格，自适应屏幕宽度 |
+| 拖拽排序 | 拖动卡片调整位置；拖到分组标签即可归类 |
+| 固定位置 | 将重要网站固定在指定位置，不受自动排序影响 |
+| 内联重命名 | 双击名称即可直接编辑 |
+| 手动分组 | 将网站归入工作 / 学习 / 工具 / 其他分类 |
+| 智能分类 | 根据域名自动将网站归入对应分类 |
+| 锁标识 | 拖拽锁定卡片时显示小锁图标，松手后消失 |
+| 右键菜单 | 右键或点击 ⋯ 按钮弹出菜单，支持重命名、编辑网址、分组、固定、移除 |
 
-## Installation
+### 使用统计
 
-1. Open Chrome and navigate to `chrome://extensions`
-2. Enable **Developer mode** (toggle in the top-right corner)
-3. Click **Load unpacked** and select the project root directory
-4. Open a new tab — NTab is now your new tab page
+| 功能 | 说明 |
+|------|------|
+| 时间范围 | 支持今天 / 7 天 / 30 天三种统计范围 |
+| 核心指标 | 展示总访问次数、活跃站点数、最常访问域名 |
+| 趋势对比 | 与上一周期对比，↑/↓ 箭头指示变化方向 |
+| TOP 10 排行 | 按访问次数排名，显示网站图标和分类色标 |
+| 分类占比 | 工作 / 学习 / 娱乐 / 工具 / 其他的可视化百分比条 |
 
-## Project Structure
+### 主题
+
+| 功能 | 说明 |
+|------|------|
+| 浅色 / 暗色模式 | 右上角按钮一键切换 |
+| 跟随系统 | 默认跟随操作系统主题设置 |
+| 持久保存 | 选择的状态跨会话保持 |
+
+## 安装方法
+
+1. 打开 Chrome，访问 `chrome://extensions`
+2. 开启右上角的 **开发者模式**
+3. 点击 **加载已解压的扩展程序**，选择本项目的根目录
+4. 打开新标签页即可看到 NTab
+
+## 目录结构
 
 ```
 NTab/
-├── manifest.json          # Chrome extension manifest (Manifest V3)
-├── newtab.html            # New tab page entry point
-├── icons/                 # Extension icons (16/48/128px)
-├── css/                   # Stylesheets
-│   ├── variables.css      # CSS custom properties
-│   ├── base.css           # Base layout and typography
-│   ├── components.css     # All component styles
-│   └── dark.css           # Dark mode overrides
-└── js/                    # JavaScript modules
-    ├── index.js           # Main controller and init
-    ├── search.js          # Search engine definitions
-    ├── suggestions.js     # Search suggestions + dropdown manager
-    ├── search-ui.js       # Search result DOM rendering
-    ├── bookmarks.js       # Bookmark/history loading and search
-    ├── frecency.js        # Top sites frequency/recency algorithm
-    ├── grid.js            # Site grid layout and rendering
-    ├── card.js            # Individual site card component
-    ├── dragdrop.js        # Drag-and-drop + pinned site storage
-    ├── groups.js          # Site category classification
-    ├── card-menu.js       # Card context menu
-    ├── form-modal.js      # Add/Edit site modal
-    ├── sites-controller.js# Site grid state management
-    ├── collector.js       # Usage statistics data collection
-    ├── renderer.js        # Usage statistics UI rendering
-    ├── clock.js           # Real-time clock
-    ├── theme.js           # Light/dark theme management
-    ├── storage.js         # chrome.storage wrapper
-    ├── dom.js             # DOM utility (createElement)
-    ├── favicon.js         # Favicon rendering and domain formatting
-    └── permissions.js     # Chrome permissions utilities
+├── manifest.json          # Chrome 扩展清单（Manifest V3）
+├── newtab.html            # 新标签页入口
+├── icons/                 # 扩展图标（16/48/128px）
+├── css/                   # 样式表
+│   ├── variables.css      # CSS 自定义属性
+│   ├── base.css           # 基础布局与排版
+│   ├── components.css     # 全部组件样式
+│   └── dark.css           # 暗色模式样式
+└── js/                    # JavaScript 模块
+    ├── index.js           # 主控制器与初始化
+    ├── search.js          # 搜索引擎定义
+    ├── suggestions.js     # 搜索建议与下拉管理器
+    ├── search-ui.js       # 搜索结果 DOM 渲染
+    ├── bookmarks.js       # 书签与历史加载和搜索
+    ├── frecency.js        # 常用网站频率/新近度算法
+    ├── grid.js            # 网站宫格布局与渲染
+    ├── card.js            # 网站卡片组件
+    ├── dragdrop.js        # 拖拽排序与固定网站存储
+    ├── groups.js          # 网站分类逻辑
+    ├── card-menu.js       # 卡片右键菜单
+    ├── form-modal.js      # 添加/编辑网站弹窗
+    ├── sites-controller.js# 网站宫格状态管理
+    ├── collector.js       # 使用统计数据采集
+    ├── renderer.js        # 使用统计 UI 渲染
+    ├── clock.js           # 实时时钟
+    ├── theme.js           # 浅色/暗色主题管理
+    ├── storage.js         # chrome.storage 封装
+    ├── dom.js             # DOM 工具函数
+    ├── favicon.js         # 网站图标与域名格式化
+    └── permissions.js     # Chrome 权限工具
 ```
 
-## Permissions
+## 权限说明
 
-| Permission | Why |
-|-----------|-----|
-| `topSites` | Display most visited sites |
-| `favicon` | Show site favicons |
-| `storage` | Save theme, pinned sites, and groupings |
-| `history` (optional) | Browsing statistics and history search |
-| `bookmarks` (optional) | Bookmark search in the search bar |
+| 权限 | 用途 |
+|------|------|
+| `topSites` | 读取常用网站列表 |
+| `favicon` | 展示网站图标 |
+| `storage` | 保存主题、固定网站和分组设置 |
+| `history`（可选） | 浏览统计和历史记录搜索 |
+| `bookmarks`（可选） | 搜索栏中的书签搜索 |
 
-## License
+## 许可证
 
 MIT
